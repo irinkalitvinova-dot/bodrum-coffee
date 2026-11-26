@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="бодрум">
+  <!-- Векторная перерисовка существующего логотипа кофейни (стаканчик «бодрум · кофе & десерты»):
+       слово и ступеньки, уходящие вниз – вход в цоколь. Не новый логотип, а их собственный знак для демо. -->
+  <title>бодрум</title>
+  <g fill="currentColor">
+    <text x="0" y="46" font-family="Unbounded, 'Arial Black', sans-serif" font-weight="600" font-size="50" letter-spacing="-1">бодрум</text>
+    <!-- ступеньки: от нижней линии под «бо» вверх к «м» -->
+    <path d="M0 84H110V78H160V72H210V66H260V60H352V90H0Z"/>
+  </g>
+</svg>

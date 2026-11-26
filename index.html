@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bodrum – кофейня в цоколе на Васильевском острове</title>
+<meta name="description" content="Кофейня Bodrum: Волховский переулок, 6, цокольный этаж, 530 м от метро «Спортивная». Сезонные авторские напитки, лимонный пирог, скидка студентам 10%.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Bodrum">
+<meta property="og:title" content="Bodrum – кофейня в цоколе на Васильевском">
+<meta property="og:description" content="Сезонные рафы и чаи по рецептам наших бариста, лимонный пирог и тёплая атмосфера, когда снаружи сыро.">
+<meta property="og:image" content="https://irinkalitvinova-dot.github.io/bodrum-coffee/assets/hero.webp">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232a1409%27/%3E%3Cpath d=%27M5 25h7v-4h5v-4h5v-4h5v12z%27 fill=%27%23e0ad3f%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vibe.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Bodrum","description":"Кофейня и кондитерская в цокольном этаже на Васильевском острове: сезонные авторские напитки, десерты, скидка студентам.","address":{"@type":"PostalAddress","streetAddress":"Волховский пер., 6, цокольный этаж","addressLocality":"Санкт-Петербург","addressCountry":"RU"},"openingHours":["Mo-Fr 08:00-20:00","Sa 09:00-19:00","Su 10:00-19:00"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","ratingCount":"206"},"sameAs":["https://t.me/bodrumchane","https://yandex.ru/maps/org/bodrum/14216272245/"]}
+</script>
+<style>
+  /* ---- тема: стаканчик Bodrum – тёмный кофе и золотые цветы ---------------- */
+  .v-page {
+    --v-canvas: #2a1409; --v-surface: #3a1d0f;
+    --v-ink: #f7e7cd; --v-ink-soft: #cfae8c;          /* 13:1 и 7,4:1 на холсте */
+    --v-accent: #e0ad3f; --v-accent-ink: #2a1409;     /* 8,6:1 на холсте, 8,6:1 текст на кнопке */
+    --v-font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --v-font-text: "Golos Text", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 18 7 2;
+    --v-radius: 10px;
+    --v-section: clamp(4rem, 9vw, 8rem);
+    --v-track-tight: -0.02em;
+    --gold-soft: rgb(224 173 63 / .14);
+    color: var(--v-ink);
+  }
+  html, body { background: #2a1409; }
+  .v-page .v-display { font-weight: 500; letter-spacing: -0.02em; line-height: 1.04; }
+  .v-page .v-lede, .v-page .v-body { line-height: 1.6; letter-spacing: .005em; }
+  .v-page [id] { scroll-margin-top: 5rem; }
+  .v-page a { color: inherit; }
+  .gold { color: var(--v-accent); }
+
+  /* ---- шапка ------------------------------------------------------------------ */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+    padding: var(--v-3) var(--v-gutter); gap: var(--v-4);
+    background: linear-gradient(to bottom, rgb(42 20 9 / .8), rgb(42 20 9 / 0));
+    transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
+  .bar.is-scrolled { background: rgb(42 20 9 / .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--v-hair); }
+  .v-page .bar__mark { display: inline-flex; align-items: center; min-height: 44px; color: var(--v-accent); text-decoration: none; }
+  .bar__mark svg { width: 8.2rem; height: auto; display: block; }
+  .bar__right { display: flex; align-items: center; gap: var(--v-5); }
+  .bar__open { font-size: var(--v-t-sm); color: var(--v-ink-soft); white-space: nowrap; }
+  .bar__open b { color: var(--v-accent); font-weight: 500; }
+  @media (max-width: 760px) { .bar__open { display: none; } .bar__mark svg { width: 6.6rem; } .bar .v-btn { padding: 0 1em; min-height: 44px; } }
+
+  /* знак: слово + ступеньки */
+  .mark text { font-family: var(--v-font-display); font-weight: 600; }
+
+  /* ---- 1 · спуск: фото стойки, ступеньки рисуются прокруткой ------------------ */
+  .hero__back img { position: absolute; max-width: none; width: 100%; height: 100%; left: 0; top: 0; object-fit: cover; object-position: 50% 40%;
+    filter: brightness(.74) saturate(.95) sepia(.18);
+    transform: scale(calc(1.02 + var(--v-p, 0) * .1)); transform-origin: 30% 72%; }
+  /* текст справа: слева светится их вывеска «bodrum coffee» на стойке */
+  .hero__shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background:
+      linear-gradient(270deg, rgb(42 20 9 / .95) 0%, rgb(42 20 9 / .82) 36%, rgb(42 20 9 / .15) 62%, transparent 100%),
+      linear-gradient(to top, #2a1409 0%, rgb(42 20 9 / 0) 26%),
+      linear-gradient(to bottom, rgb(42 20 9 / .55) 0%, rgb(42 20 9 / 0) 22%); }
+  .hero__copy { left: auto; right: var(--v-gutter); text-align: left; bottom: clamp(7rem, 24vh, 15rem); max-width: min(40rem, 46vw); }
+  .hero__title { max-width: 18ch; }
+  /* «Кофейня» выпуклая: светлая кромка сверху, золотой «торец» вниз и тень на стену – как буквы вывески */
+  .hero__big { display: block; color: #ebb847; font-size: clamp(3.2rem, 1.4rem + 5vw, 6.2rem); font-weight: 600; line-height: .95; letter-spacing: -0.02em;
+    text-shadow:
+      0 -1px 0 #fbe3a2,
+      0 1px 0 #c9922e, 0 2px 0 #b9842a, 0 3px 0 #a87625, 0 4px 0 #966820, 0 5px 0 #835a1b, 0 6px 0 #6f4c16,
+      0 10px 18px rgb(10 4 1 / .65), 0 2px 30px rgb(224 173 63 / .18); }
+  .hero__big .v-k { padding: 0 .08em .32em 0; margin-bottom: -.32em; }
+  .hero__sub { display: block; margin-top: var(--v-4); color: var(--v-ink); font-size: clamp(1.4rem, .9rem + 1.5vw, 2.3rem); line-height: 1.12; text-wrap: balance; }
+  .hero__copy .v-lede { margin-top: var(--v-5); max-width: 40ch; color: var(--v-ink); opacity: .92; }
+  .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); margin-top: var(--v-6); }
+  .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgb(224 173 63 / .6); transition: color .16s var(--v-ease-out); }
+  @media (hover: hover) and (pointer: fine) { .link:hover { color: var(--v-accent); } }
+  /* фирменный ход: золотая лестница вниз – как в логотипе, рисуется, пока «спускаетесь» */
+  .stairs { display: block; width: clamp(7rem, 11vw, 10rem); height: auto; margin-bottom: var(--v-5); color: var(--v-accent); overflow: visible; }
+  .stairs path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: miter;
+    stroke-dasharray: 1; stroke-dashoffset: calc(1 - min(1, var(--v-p, 0) * 2.2 + .12)); }
+  @media (max-width: 860px) {
+    .hero__back img { height: 60%; object-position: 24% 50%; transform-origin: 24% 70%; }
+    .hero__shade { background: linear-gradient(to top, #2a1409 0%, #2a1409 42%, rgb(42 20 9 / .2) 62%, rgb(42 20 9 / .45) 100%); }
+    .hero__copy { left: var(--v-gutter); right: var(--v-gutter); max-width: none; bottom: clamp(2.5rem, 6vh, 4rem); }
+    .hero__big { font-size: clamp(2.8rem, 1.6rem + 6vw, 3.6rem); }
+    .hero__sub { font-size: clamp(1.25rem, 1rem + 1.6vw, 1.6rem); margin-top: var(--v-3); }
+    .hero__copy .v-lede { font-size: var(--v-t-base); margin-top: var(--v-4); }
+    .hero__cta { margin-top: var(--v-5); gap: var(--v-2) var(--v-5); }
+    .stairs { width: 5.5rem; margin-bottom: var(--v-4); }
+  }
+
+  /* ---- 2 · зачем спускаются: слева диван, справа текст сверху и игры снизу ---- */
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-9); align-items: stretch; }
+  .why__fig { border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 70px rgb(18 7 2 / .55); }
+  .why__fig img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
+  .why__side { display: flex; flex-direction: column; justify-content: space-between; gap: var(--v-8); padding-top: var(--v-4); }
+  .why__title { color: var(--v-accent); font-family: var(--v-font-display); font-weight: 500; font-size: clamp(1.5rem, 1.05rem + 1.3vw, 2.2rem); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; max-width: 22ch; }
+  .why__head .v-body { margin-top: var(--v-5); color: var(--v-ink-soft); max-width: 44ch; }
+  /* короткие факты: тихий список с золотой ступенькой вместо точки */
+  .v-page .why__facts { margin-top: var(--v-6); display: grid; gap: var(--v-3); max-width: 44ch; }
+  .why__facts li { position: relative; padding-left: 1.6rem; color: var(--v-ink); font-size: var(--v-t-sm); line-height: 1.5; }
+  .why__facts li::before { content: ""; position: absolute; left: 0; top: .5em; width: .9rem; height: .45rem; border-top: 2px solid var(--v-accent); border-right: 2px solid var(--v-accent); }
+  .why__fig2 { align-self: flex-end; width: 68%; }
+  .why__fig2 img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--v-radius); box-shadow: 0 24px 50px rgb(18 7 2 / .6); }
+  .why__fig2 figcaption { margin-top: var(--v-3); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  @media (max-width: 900px) {
+    .why { grid-template-columns: 1fr; gap: var(--v-7); }
+    .why__fig { aspect-ratio: 4 / 3; }
+    .why__fig img { object-position: 50% 70%; }
+    .why__side { gap: var(--v-6); padding-top: 0; }
+    .why__fig2 { width: 72%; }
+  }
+
+  /* ---- 3 · сезонное меню: заголовок сверху, карточки едут конвейером ------------ */
+  .season__head { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--v-8); align-items: start; }
+  .season__head .v-body { color: var(--v-ink-soft); max-width: 52ch; }
+  .season__now { margin-top: var(--v-8); font-size: var(--v-t-sm); color: var(--v-accent); }
+  .marquee { margin-top: var(--v-5); overflow: hidden; padding: var(--v-3) 0 var(--v-7);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+  .marquee__track { display: flex; width: max-content; animation: conveyor 60s linear infinite; }
+  @keyframes conveyor { to { transform: translateX(calc(-100% / 3)); } }
+  @media (hover: hover) and (pointer: fine) { .marquee:hover .marquee__track { animation-play-state: paused; } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation-duration: 180s; } }
+  .drink { flex: none; width: min(17rem, 64vw); margin-right: var(--v-6); display: flex; flex-direction: column; }
+  .drink figure { border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 3 / 4; background: var(--v-surface); box-shadow: 0 24px 56px rgb(18 7 2 / .5); }
+  .drink img { width: 100%; height: 100%; object-fit: cover; }
+  .drink__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--v-3); margin-top: var(--v-5); }
+  .drink h3 { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-base); line-height: 1.25; letter-spacing: -0.01em; }
+  .drink__price { font-weight: 600; color: var(--v-accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .drink__vol { font-size: var(--v-t-sm); color: var(--v-ink-soft); margin-top: var(--v-1); }
+  .drink p { margin-top: var(--v-3); font-size: var(--v-t-sm); color: var(--v-ink-soft); line-height: 1.55; text-wrap: pretty; }
+  @media (max-width: 860px) {
+    .season__head { grid-template-columns: 1fr; gap: var(--v-4); }
+    .season__now { margin-top: var(--v-6); }
+    .marquee__track { animation-duration: 45s; }
+    .drink { margin-right: var(--v-5); }
+  }
+
+  /* ---- 4 · меню и цены, лампа над меню ------------------------------------------ */
+  .menu { position: relative; }
+  .menu__lamp { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(38rem 30rem at calc(var(--v-mx, .5) * 100%) calc(var(--v-my, .3) * 100%), rgb(224 173 63 / .09), transparent 65%); }
+  .menu__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-7) var(--v-9); margin-top: var(--v-8); }
+  .menu__head { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--v-8); align-items: end; }
+  .menu__head .v-body { color: var(--v-ink-soft); }
+  .menu__head .v-body b { color: var(--v-accent); font-weight: 500; }
+  .menu h3 { font-family: var(--v-font-display); font-weight: 500; font-size: var(--v-t-lg); letter-spacing: -0.01em; padding-bottom: var(--v-3); border-bottom: 1px solid var(--v-hair-strong); margin-bottom: var(--v-2); }
+  .menu li { display: grid; grid-template-columns: 1fr auto; gap: var(--v-1) var(--v-4); padding: var(--v-3) 0; border-bottom: 1px solid var(--v-hair); }
+  .menu li span { color: var(--v-ink); }
+  .menu li small { grid-column: 1; font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .menu li b { grid-column: 2; grid-row: 1 / span 2; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--v-ink); align-self: start; }
+  .menu__body { position: relative; display: grid; grid-template-columns: minmax(14rem, .5fr) 1.5fr; gap: var(--v-9); align-items: start; margin-top: var(--v-8); }
+  .menu__body .menu__grid { margin-top: 0; }
+  .menu__video { position: sticky; top: 6rem; }
+  .menu__video video, .why__fig2 video { display: block; width: 100%; border-radius: var(--v-radius); box-shadow: 0 24px 50px rgb(18 7 2 / .6); background: var(--v-surface); }
+  .menu__video video { aspect-ratio: 624 / 848; object-fit: cover; }
+  .menu__video figcaption { margin-top: var(--v-3); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .why__fig2 video { aspect-ratio: 720 / 794; object-fit: cover; }
+  .pie__more { margin-top: var(--v-4); color: var(--v-ink-soft); font-size: var(--v-t-sm); max-width: 36ch; }
+  @media (max-width: 860px) { .menu__body { grid-template-columns: 1fr; gap: var(--v-7); } .menu__video { position: relative; top: 0; width: 70%; } }
+  .menu__combo { grid-column: 1 / -1; }
+  .menu__combo ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--v-9); }
+  .menu li b s { margin-left: .4em; font-weight: 400; color: var(--v-ink-soft); }
+  @media (max-width: 860px) { .menu__combo ul { grid-template-columns: 1fr; } }
+  .sweets { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--v-9); align-items: center; }
+  .sweets__copy .v-body { margin-top: var(--v-5); color: var(--v-ink-soft); max-width: 46ch; }
+  .v-page .sweets__list { margin: var(--v-6) 0 var(--v-5); max-width: 30rem; }
+  .sweets__list li { display: flex; justify-content: space-between; gap: var(--v-4); padding: var(--v-3) 0; border-bottom: 1px solid var(--v-hair); }
+  .sweets__list b { font-weight: 600; white-space: nowrap; }
+  .sweets__video { justify-self: center; width: min(100%, 20rem); }
+  .sweets__video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--v-radius); box-shadow: 0 24px 50px rgb(18 7 2 / .6); background: var(--v-surface); }
+  @media (max-width: 860px) { .sweets { grid-template-columns: 1fr; gap: var(--v-7); } .sweets__video { width: 72%; } }
+  .season__more { font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 70ch; }
+  .menu__note { position: relative; margin-top: var(--v-7); font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 60ch; }
+  @media (max-width: 860px) { .menu__grid, .menu__head { grid-template-columns: 1fr; gap: var(--v-6); } }
+
+  /* ---- 5 · кусочек солнца -------------------------------------------------------- */
+  /* заголовок над пирогом слева, справа текст сверху и доска снизу */
+  .pie { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 24rem); justify-content: center; grid-template-rows: auto auto; gap: var(--v-5) var(--v-8); align-items: stretch; }
+  .pie__title { grid-column: 1; grid-row: 1; }
+  .pie__photo { grid-column: 1; grid-row: 2; align-self: start; width: 100%; border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 743 / 620; background: #fff; box-shadow: 0 30px 70px rgb(18 7 2 / .55); }
+  .pie__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .pie__side { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; justify-content: space-between; gap: var(--v-6); }
+  .pie__copy .v-body { color: var(--v-ink-soft); }
+  .pie__copy q { color: var(--v-ink); }
+  .pie__price { margin-top: var(--v-5); font-family: var(--v-font-display); font-size: var(--v-t-xl); color: var(--v-accent); }
+  .pie__sign { border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 4 / 3; transform: rotate(2deg); box-shadow: 0 20px 44px rgb(18 7 2 / .6); }
+  .pie__sign img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 50%; }
+  .pie__sign + figcaption { font-size: var(--v-t-sm); color: var(--v-ink-soft); margin-top: var(--v-3); }
+  @media (max-width: 900px) {
+    .pie { grid-template-columns: 1fr; }
+    .pie__title, .pie__photo, .pie__side { grid-column: 1; grid-row: auto; }
+    .pie__photo { aspect-ratio: 4 / 3; }
+    .pie__photo img { object-position: 70% 50%; }
+    .pie__aside { max-width: 22rem; }
+  }
+
+  /* ---- 6 · отзывы с Яндекс.Карт ---------------------------------------------------- */
+  .reviews__head { display: flex; flex-wrap: wrap; gap: var(--v-6); align-items: end; justify-content: space-between; margin-bottom: var(--v-8); }
+  .reviews__rating { display: flex; align-items: center; gap: var(--v-3); font-size: var(--v-t-sm); flex-wrap: wrap; color: var(--v-ink-soft); }
+  .reviews__num { font-family: var(--v-font-display); font-size: var(--v-t-2xl); line-height: 1; color: var(--v-accent); }
+  .stars { --size: 1.05rem; display: inline-block; width: calc(var(--size) * 5); height: var(--size);
+    background: linear-gradient(90deg, var(--v-accent) calc(var(--r, 0) / 5 * 100%), var(--v-hair-strong) 0);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x; }
+  /* отзывы конвейером */
+  .marquee--rv { margin-top: 0; }
+  .marquee--rv .marquee__track { animation-duration: 90s; align-items: stretch; }
+  .rv { flex: none; width: min(24rem, 80vw); margin-right: var(--v-5); padding: var(--v-6); border-radius: var(--v-radius); background: var(--v-surface); box-shadow: 0 20px 44px rgb(18 7 2 / .45); display: flex; flex-direction: column; gap: var(--v-4); }
+  .stars--sm { --size: .85rem; }
+  .rv__text { margin: 0; white-space: pre-line; font-size: var(--v-t-sm); line-height: 1.6; color: var(--v-ink); text-wrap: pretty; flex: 1; }
+  .rv__meta { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .rv__meta b { color: var(--v-accent); font-weight: 500; }
+  .reviews__list { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--v-7) var(--v-8); align-items: start; }
+  .reviews__item { padding-top: var(--v-5); border-top: 1px solid var(--v-hair-strong); }
+  .reviews__item--big { grid-row: span 2; }
+  .reviews__item--big .reviews__text { font-family: var(--v-font-display); font-weight: 500; font-size: clamp(1rem, .9rem + .4vw, 1.2rem); line-height: 1.55; letter-spacing: -0.005em; }
+  .reviews__text { text-wrap: pretty; white-space: pre-line; }
+  .reviews__meta { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .reviews__meta b { color: var(--v-ink); font-weight: 500; }
+  .reviews__fact { margin-top: var(--v-7); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  @media (max-width: 860px) { .reviews__list { grid-template-columns: 1fr; } .reviews__item--big { grid-row: auto; } }
+
+  /* ---- 7 · как дойти ----------------------------------------------------------------- */
+  .close { padding: var(--v-section) var(--v-gutter) 2.5rem; }
+  .close__inner { width: min(100%, 76rem); margin-inline: auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--v-9); align-items: center; }
+  .close__photo { border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 30px 70px rgb(18 7 2 / .55); }
+  .close__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .close__photo + figcaption { margin-top: var(--v-3); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .close .v-lede { margin-top: var(--v-5); max-width: 40ch; }
+  .close__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); margin-top: var(--v-6); }
+  .close__meta { margin-top: var(--v-7); display: grid; grid-template-columns: auto 1fr; gap: var(--v-3) var(--v-6); font-size: var(--v-t-sm); }
+  .close__meta dt { color: var(--v-ink-soft); }
+  .close__meta dd { color: var(--v-ink); }
+  .close__meta dd.is-today { color: var(--v-accent); }
+  .foot { width: min(100%, 76rem); margin: var(--v-9) auto 0; display: flex; justify-content: space-between; gap: var(--v-4); flex-wrap: wrap; padding-top: var(--v-5); border-top: 1px solid var(--v-hair); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
+  .foot svg { width: 5.5rem; height: auto; color: var(--v-ink-soft); }
+  @media (max-width: 900px) { .close__inner { grid-template-columns: 1fr; gap: var(--v-7); } }
+
+  /* ---- ступеньки-навигатор: семь актов = семь ступенек вниз --------------------------- */
+  .steps { position: fixed; right: clamp(.8rem, 1.6vw, 1.6rem); top: 50%; z-index: 20; transform: translateY(-50%); display: grid; gap: 0; pointer-events: none; }
+  .steps i { display: block; height: .5rem; width: calc(.6rem + var(--n) * .42rem); justify-self: end; border-top: 2px solid var(--v-hair-strong); border-right: 2px solid var(--v-hair-strong);
+    transition: border-color .3s var(--v-ease-out); }
+  .steps i.is-on { border-color: var(--v-accent); }
+  @media (max-width: 1100px) { .steps { display: none; } }
+
+  /* телефон: текст не мельче 15 px */
+  @media (max-width: 860px) {
+    .drink p, .drink__vol, .menu li small, .menu__note, .season__more, .pie__sign + figcaption, .reviews__meta, .reviews__rating, .reviews__fact, .close__meta, .close__photo + figcaption, .why__fig2 figcaption, .menu__video figcaption, .pie__more, .foot { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 360 96">
+    <text x="0" y="46" font-size="50" letter-spacing="-1" fill="currentColor" style="font-family:Unbounded,'Arial Black',sans-serif;font-weight:600">бодрум</text>
+    <path d="M0 84H110V78H160V72H210V66H260V60H352V90H0Z" fill="currentColor"/>
+  </symbol>
+</svg>
+<div class="v-page">
+  <span data-v-progress></span>
+  <div class="v-grain" aria-hidden="true"></div>
+  <div class="steps" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div>
+
+  <header class="bar">
+    <a class="bar__mark" href="#top" aria-label="Bodrum – наверх"><svg class="mark" viewBox="0 0 360 96" aria-hidden="true"><use href="#mark"/></svg></a>
+    <nav class="bar__right" aria-label="Быстрые ссылки">
+      <span class="bar__open" data-open></span>
+      <a class="v-btn" href="https://yandex.ru/maps/?rtext=~59.944860%2C30.290177&rtt=pd" target="_blank" rel="noopener">Как добраться</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1 · СПУСК -->
+    <section id="top" data-v-act="pin" data-v-span="2.2" data-v-drift="#2a1409" aria-label="Кофейня Bodrum">
+      <div data-v-stage>
+        <div class="v-layer hero__back" data-v-parallax="-0.3">
+          <img src="assets/hero.webp" alt="Стойка кофейни Bodrum со светящейся надписью, белая кирпичная стена, высокие стулья" width="1920" height="1280" fetchpriority="high">
+        </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="v-copy v-copy--lead hero__copy" data-v-cue="0 0.85 0 0.12">
+          <svg class="stairs" viewBox="0 0 300 120" aria-hidden="true"><path pathLength="1" d="M2 4H62V32H122V60H182V88H242V116H298"/></svg>
+          <h1 class="v-display hero__title"><span class="hero__big" data-v-kinetic="lines">Кофейня</span> <span class="hero__sub">с авторскими напитками на Васильевском</span></h1>
+          <p class="v-lede">Сезонные рафы и чаи по рецептам наших бариста, лимонный пирог и тёплая атмосфера, когда снаружи сыро.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · ЗАЧЕМ СПУСКАЮТСЯ -->
+    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#321a0d" id="zachem" aria-label="Зачем к нам спускаются">
+      <div class="v-wrap why">
+        <div class="why__media">
+          <figure class="why__fig" data-v-reveal="up" data-v-reveal-at="0.05 0.4">
+            <img src="assets/sofa.webp" alt="Диван с рыжими подушками и круглые столики под лампами" width="1200" height="1600" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <div class="why__side">
+          <div class="why__head" data-v-in data-v-stagger="70">
+            <h2 class="why__title">Маленькая кофейня в полуподвале, куда возвращаются снова и снова</h2>
+            <p class="v-body">«Bodrum» по-турецки – подвал, цокольный этаж. А мы как раз в полуподвале: спускаетесь по ступенькам прямо с тротуара – и вы в тепле. Внутри 10 столиков, мягкий свет ламп и бариста, которые подскажут напиток под настроение.</p>
+            <ul class="why__facts">
+              <li>С 2022 года на Волховском – в августе нам исполнилось 4 года</li>
+              <li>Розетки у столов и Wi-Fi – удобно с ноутбуком между парами</li>
+              <li>Студентам скидка 10%</li>
+              <li>Можно с собакой</li>
+              <li>Настольные игры и проектор – для кино и душевных разговоров</li>
+            </ul>
+          </div>
+          <figure class="why__fig2" data-v-in data-v-in-self>
+            <video src="assets/bar.webm" poster="assets/bar-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Стойка вдоль кирпичной стены: свечи, гирлянда, ветки с ягодами и полароидные снимки"></video>
+            <figcaption>Вечером у стойки: свечи, гирлянда и полароиды</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · СЕЗОННОЕ МЕНЮ (конвейер) -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#2a1409" id="sezon" aria-label="Сезонное меню">
+      <div class="v-wrap">
+        <div class="season__head" data-v-in data-v-stagger="70">
+          <h2 class="why__title">Сезонное меню</h2>
+          <p class="v-body">Меню меняется вместе с сезоном: летом – освежающие бамблы, тоники и лимонады, осенью и зимой – согревающие рафы, чаи и глинтвейн. Сиропы, кордиалы и базу для глинтвейна бариста варят сами.</p>
+        </div>
+        <p class="season__now" data-v-in data-v-in-self>Сейчас в меню – осень и зима</p>
+      </div>
+      <div class="marquee">
+        <div class="marquee__track">
+            <article class="drink">
+              <figure><img src="assets/pumpkin.webp" alt="Тыквенный латте в высоком стакане" width="800" height="1067" loading="lazy" decoding="async"></figure>
+              <div class="drink__top"><h3>Тыквенный латте</h3><span class="drink__price">370 ₽</span></div>
+              <div class="drink__vol">400 мл</div>
+              <p>Фаворит гостей из года в год: натуральное тыквенное пюре и смесь пряностей.</p>
+            </article>
+            <article class="drink">
+              <figure><img src="assets/sesame.webp" alt="Кунжутный раф в керамической чашке" width="800" height="1067" loading="lazy" decoding="async"></figure>
+              <div class="drink__top"><h3>Кунжутный раф</h3><span class="drink__price">350 / 380 ₽</span></div>
+              <div class="drink__vol">300 / 400 мл</div>
+              <p>Рецепт бариста Даниэлы, вдохновлённый Ближним Востоком: с кунжутной пастой тахини.</p>
+            </article>
+            <article class="drink">
+              <figure><img src="assets/pine.webp" alt="Хвойный латте с веточкой сосны" width="800" height="1067" loading="lazy" decoding="async"></figure>
+              <div class="drink__top"><h3>Хвойный латте</h3><span class="drink__price">350 ₽</span></div>
+              <div class="drink__vol">300 мл</div>
+              <p>Хвойный латте есть во многих кофейнях, а рецепт у нас свой. В чём секрет – расскажет бариста.</p>
+            </article>
+            <article class="drink">
+              <figure><img src="assets/seabuckthorn.webp" alt="Облепиховый чай с апельсином в стеклянном чайнике" width="800" height="1067" loading="lazy" decoding="async"></figure>
+              <div class="drink__top"><h3>Облепиховый чай с апельсином</h3><span class="drink__price">380 / 420 ₽</span></div>
+              <div class="drink__vol">300 / 400 мл</div>
+              <p>Из домашнего облепихового пюре. В прошлом году его заказывали чаще других некофейных напитков.</p>
+            </article>
+            <article class="drink">
+              <figure><img src="assets/cherry.webp" alt="Вишнёвый глинтвейн без алкоголя с корицей" width="800" height="1067" loading="lazy" decoding="async"></figure>
+              <div class="drink__top"><h3>Вишнёвый глинтвейн б/а</h3><span class="drink__price">360 ₽</span></div>
+              <div class="drink__vol">300 мл</div>
+              <p>Базу варят целый рабочий день – в такие дни аромат специй стоит на всю кофейню.</p>
+            </article>
+        </div>
+      </div>
+      <div class="v-wrap">
+        <p class="season__more" data-v-in data-v-in-self>Ещё в сезонном меню: латте с шалфеем, горячий бамбл, яблочный и ежевичный фильтр, яблочный пунш, пряно-имбирный и гречишный чай.</p>
+      </div>
+    </section>
+
+    <!-- 4 · МЕНЮ И ЦЕНЫ -->
+    <section class="v-section menu" data-v-act="flow" data-v-drift="#361c0e" id="menu" aria-label="Меню и цены" data-v-spotlight>
+      <div class="menu__lamp" aria-hidden="true"></div>
+      <div class="v-wrap">
+        <div class="menu__head" data-v-in data-v-stagger="70">
+          <h2 class="why__title">Меню и цены</h2>
+          <p class="v-body">Сироп в раф – на выбор, в сезонном меню свои сиропы и кордиалы. <b>Студентам по студенческому – скидка 10%.</b></p>
+        </div>
+        <div class="menu__body">
+          <figure class="menu__video" data-v-in data-v-in-self>
+            <video src="assets/cup.mp4" poster="assets/cup-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Бариста переворачивает бирюзовую чашку, внутри капучино с латте-артом"></video>
+            <figcaption>Капучино в нашей бирюзовой чашке</figcaption>
+          </figure>
+        <div class="menu__grid" data-v-in data-v-stagger="80">
+          <div class="menu__combo">
+            <h3>Комбо-завтраки</h3>
+            <ul>
+              <li><span>Сырники с ягодами и сгущёнкой + капучино 0,3</span><b>420 ₽ <s>540 ₽</s></b></li>
+              <li><span>Бейгл, сэндвич-треугольник или ролл + капучино 0,3</span><b>495 ₽ <s>620 ₽</s></b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Кофе</h3>
+            <ul>
+              <li><span>Эспрессо</span><b>190 ₽</b></li>
+              <li><span>Американо</span><small>150 / 280 мл</small><b>190 / 240 ₽</b></li>
+              <li><span>Фильтр-кофе</span><small>200 / 300 мл</small><b>210 / 280 ₽</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Кофе с молоком</h3>
+            <ul>
+              <li><span>Капучино</span><small>170 / 300 мл</small><b>240 / 290 ₽</b></li>
+              <li><span>Флэт уайт</span><small>190 мл</small><b>260 ₽</b></li>
+              <li><span>Латте</span><small>300 / 400 мл</small><b>290 / 340 ₽</b></li>
+              <li><span>Раф с сиропом на выбор</span><small>300 / 400 мл</small><b>340 / 370 ₽</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Авторские напитки</h3>
+            <ul>
+              <li><span>Лавандовый раф</span><small>с цветками лаванды и ванильным сахаром, 400 мл</small><b>370 ₽</b></li>
+              <li><span>Арахисовая маття</span><small>с арахисовой пастой и мёдом, 300 мл</small><b>360 ₽</b></li>
+              <li><span>Малиновый пунш</span><small>чёрный чай, малиновое пюре и мята, 400 мл</small><b>370 ₽</b></li>
+              <li><span>Молочный цикорий с кардамоном</span><small>300 мл</small><b>240 ₽</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>И ещё</h3>
+            <ul>
+              <li><span>Чай на выбор</span><small>400 мл</small><b>260 ₽</b></li>
+              <li><span>Какао</span><small>с сахаром или без, 300 мл</small><b>290 ₽</b></li>
+              <li><span>Маття</span><small>300 / 400 мл</small><b>310 / 350 ₽</b></li>
+              <li><span>Свежевыжатый сок</span><small>апельсин, морковь или яблоко, 200–400 мл</small><b>250–300 ₽</b></li>
+              <li><span>Дрип-пакеты, чтобы заварить кофе дома</span><small>Barrels & Flowers – 70 дней выдержки в бочках из-под виски; Sea Witch × Lobotomy</small></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · КУСОЧЕК СОЛНЦА -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#2a1409" id="pirog" aria-label="Лимонный пирог">
+      <div class="v-wrap pie">
+        <h2 class="why__title pie__title" data-v-in data-v-in-self>Кусочек солнца</h2>
+        <figure class="pie__photo" data-v-reveal="left" data-v-reveal-at="0.1 0.45">
+          <img src="assets/tart.webp" alt="Кусок лимонного тарта с рассыпчатой крошкой и сахарной пудрой на тарелке, вокруг нарисовано солнце" width="743" height="620" loading="lazy" decoding="async">
+        </figure>
+        <div class="pie__side">
+          <div class="pie__copy" data-v-in data-v-stagger="70">
+            <p class="v-body">Именно так в Bodrum называют свой лимонный тарт – это написано на доске у входа. Бариста обещают <q>истинный баланс кислинки и сладости</q>, а гости пишут: <q>тесто рассыпчатое, начинка не переслащена и чуть-чуть с горчинкой</q>.</p>
+            <p class="pie__price">350 ₽</p>
+            <p class="pie__more">А ещё пекут по сезону: осенью – шарлотку, к Хэллоуину – «пальцы ведьмы».</p>
+          </div>
+          <figure class="pie__aside" data-v-in data-v-in-self>
+            <div class="pie__sign"><img src="assets/sign.webp" alt="Меловая доска у входа: «Заходи в bodrum! Попробуй кусочек солнца в нашем лимонном пироге»" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <figcaption>Доска у входа в кофейню</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5б · ДЕСЕРТ НА КАЖДЫЙ ДЕНЬ -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#2e170c" id="deserty" aria-label="Десерты">
+      <div class="v-wrap sweets">
+        <div class="sweets__copy" data-v-in data-v-stagger="70">
+          <h2 class="why__title">Десерт на каждый день</h2>
+          <p class="v-body">У бариста есть план на неделю: каждый день – свой десерт к кофе. Набор сладостей меняется, так что всегда можно попробовать что-то новенькое.</p>
+          <ul class="sweets__list">
+            <li><span>Сырники со сгущёнкой</span><b>250 ₽</b></li>
+            <li><span>Лимонный тарт</span><b>350 ₽</b></li>
+            <li><span>Баскский чизкейк «Сан-Себастьян»</span></li>
+            <li><span>Ягодный чизкейк</span></li>
+            <li><span>Медовик</span></li>
+          </ul>
+          <a class="link" href="https://t.me/bodrumchane" target="_blank" rel="noopener">Десерт дня выбирайте в нашем Telegram</a>
+        </div>
+        <figure class="sweets__video" data-v-in data-v-in-self>
+          <video src="assets/week.mp4" poster="assets/week-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Десерты на каждый день недели: сырники, чизкейк, пирожное, чизкейк с ягодным желе, шоколадный десерт"></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6 · ОТЗЫВЫ (дословно с Яндекс.Карт) -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#321a0d" id="otzyvy" aria-label="Отзывы с Яндекс.Карт">
+      <div class="v-wrap">
+        <div class="reviews__head" data-v-in data-v-stagger="60">
+          <h2 class="why__title">Что пишут на Яндекс.Картах</h2>
+          <div class="reviews__rating">
+            <span class="reviews__num">5,0</span>
+            <span class="stars" style="--r: 5" role="img" aria-label="рейтинг 5 из 5"></span>
+            <span>206 оценок, 160 отзывов</span>
+            <a class="link" href="https://yandex.ru/maps/org/bodrum/14216272245/reviews/" target="_blank" rel="noopener">Читать все отзывы</a>
+          </div>
+        </div>
+      </div>
+      <div class="marquee marquee--rv">
+        <div class="marquee__track">
+          <figure class="rv">
+            <blockquote class="rv__text">«Как говорится, искала медь, нашла золото. Маленькая кофейня в подвальном помещении, но вкусный кофе + студентам скидка. Цены примерно как и везде, место само по себе милое. Иии крутой персонал! Мне сделали бамбл в стаканчик со сценой из «Ежика в тумане» 🫶»</blockquote>
+            <figcaption class="rv__meta"><b>Надежда Захарова</b>, 8 апреля</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Зашли в эту замечательную кафейню за «кусочком солнца» - лимонным пирогом и не пожалели! Пирог очень вкусный. Тесто рассыпчатое, начинка не переслащена и чуть-чуть с горчинкой. Просто блеск. Спасибо.
+P.s девушка-продавец очень приятная.»</blockquote>
+            <figcaption class="rv__meta"><b>Арчибальд Арчибальдович (+ дзен)</b>, 20 ноября</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Уютное место, где делают очень вкусный кофе. Бариста доброжелательная, отзывчивая и приятная
+Можно посидеть в ламповом кафе как в дождливый день, так и в прекрасную погоду! А атмосфера внутри располагает забыть о своих делах и просидеть как можно дольше)»</blockquote>
+            <figcaption class="rv__meta"><b>Анна Бородий</b>, 29 сентября</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Очень люблю эту кофейню рядом с вузом, сюда всегда приятно забежать между парами или после занятий. Здесь классная атмосфера: уютно, спокойно, играет приятная музыка.
+Отдельное спасибо бариста, девушки всегда очень приветливые, улыбаются, помогают с выбором :)
+Однозначно рекомендую !!»</blockquote>
+            <figcaption class="rv__meta"><b>Мария Королева</b>, 16 января</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Помимо того, что это место невероятно атмосферное, здесь еще и невероятно вкусно. 😍
+Взяла фильтр кофе с ежевикой и яблочный пирог. Обожаю немного кислые вкусы, ставлю этому месту 100 баллов. 💫
+Однозначно рекомендую 🤗»</blockquote>
+            <figcaption class="rv__meta"><b>AsyaRai</b>, 29 сентября</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Выбрали это место практически наугад по критерию близости к музею-квартире А.И. Куинджи, но каким же удачным оказался этот выбор - очень уютно, тепло, приветливо. Лимонный пирог - просто нет слов, медовик - почти как торт-мороженое; кофе - прекрасный. Отлично подкрепились и отдохнули. Спасибо!»</blockquote>
+            <figcaption class="rv__meta"><b>Никита К.</b>, 27 марта</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Невероятно нежные вкусные десерты, заказали сан себастьян и лимонный пирог — остались в восторге!
+Место само маленькое, уютное, есть настольные игры и проектор, с компанией посидеть будет отлично»</blockquote>
+            <figcaption class="rv__meta"><b>Диана Барбар</b>, 4 мая</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Отличная кофейня, очень советую раф на миндальном. Удобное расположение и адекватные цены, особенно с учетом студенческой скидки. Ну и конечно, бариста Елизавета - только ради нее стоит посетить данное заведение!»</blockquote>
+            <figcaption class="rv__meta"><b>Ярослав С.</b>, 30 января</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Красивое и уютное место! Декор помещения очень красивый, эстетика на высшем уровне
+Бариста приветливые
+Заказы готовят быстро»</blockquote>
+            <figcaption class="rv__meta"><b>эль аа</b>, 20 октября</figcaption>
+          </figure>
+          <figure class="rv">
+            <blockquote class="rv__text">«Очень милое заведение с красивым оформлением. Персонал дружелюбный, все подскажет. Кофе вкусный, есть крутые сезонные напитки. Также играет очень вайбовая музыка. Столы чистые, есть розетки. Приходите и радуетесь!»</blockquote>
+            <figcaption class="rv__meta"><b>София Шапкина</b>, 25 февраля</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · КАК ДОЙТИ -->
+    <section data-v-act="flow" data-v-drift="#2a1409" id="kak-doiti" aria-label="Как дойти">
+      <div class="close">
+        <div class="close__inner">
+          <figure data-v-in data-v-in-self>
+            <div class="close__photo"><img src="assets/entrance.webp" alt="Вход в кофейню с Волховского переулка: ступеньки вниз, велосипед и надпись «кофейня» на стене" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <figcaption>Вход с переулка: велосипед у стены и ступеньки вниз</figcaption>
+          </figure>
+          <div data-v-in data-v-stagger="80">
+            <h2 class="why__title">Заглядывайте на чашку кофе</h2>
+            <p class="v-lede">Волховский переулок, 6, цокольный этаж: 530 метров от «Спортивной», 340 – от остановки «1-я и Кадетская линии». Горячая чашка и тёплый угол на диване ждут.</p>
+            <div class="close__cta">
+              <a class="v-btn" href="https://yandex.ru/maps/?rtext=~59.944860%2C30.290177&rtt=pd" target="_blank" rel="noopener">Как добраться</a>
+              <a class="link" href="https://t.me/bodrumchane" target="_blank" rel="noopener">Bodrum в Telegram</a>
+            </div>
+            <dl class="close__meta">
+              <dt>Пн–пт</dt><dd data-day="1-5">08:00–20:00</dd>
+              <dt>Суббота</dt><dd data-day="6">09:00–19:00</dd>
+              <dt>Воскресенье</dt><dd data-day="0">10:00–19:00</dd>
+            </dl>
+          </div>
+        </div>
+        <footer class="foot">
+          <svg viewBox="0 0 360 96" aria-label="бодрум"><use href="#mark"/></svg>
+          <span>Кофе и десерты, Волховский переулок, 6, Санкт-Петербург</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="vibe.js"></script>
+<script>
+  if (window.matchMedia('(max-width: 860px)').matches) {
+    document.getElementById('top').setAttribute('data-v-span', '1.6');
+  }
+  // Конвейер: набор карточек повторяем трижды, лента сдвигается на треть и начинается заново без шва.
+  (function () {
+    document.querySelectorAll('.marquee__track').forEach(function (t) {
+      var set = [].slice.call(t.children);
+      for (var k = 0; k < 2; k++) set.forEach(function (c) { var d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); t.appendChild(d); });
+    });
+  })();
+  Vibe.mount(document.querySelector('.v-page'));
+
+  // Видео без звука: играют, только пока видны на экране.
+  (function () {
+    var vids = document.querySelectorAll('video[data-autoplay]');
+    if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.play().catch(function () {}); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); }); }, { threshold: .25 });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
+
+  // Шапка: подложка после 40 px прокрутки.
+  (function () {
+    var bar = document.querySelector('.bar'), on = null;
+    function tick() { var s = window.scrollY > 40; if (s !== on) { on = s; bar.classList.toggle('is-scrolled', s); } }
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  })();
+
+  // Открыто ли сейчас – по петербургскому времени, часы с карточки.
+  (function () {
+    var hours = { 0: [10, 19], 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [9, 19] };
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Moscow', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+    var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+    var h = +get('hour') + +get('minute') / 60, today = hours[day], el = document.querySelector('[data-open]');
+    var text = (h >= today[0] && h < today[1]) ? 'Сейчас открыто, до <b>' + today[1] + ':00</b>' : 'Сейчас закрыто, откроемся в <b>' + (h < today[0] ? today[0] : hours[(day + 1) % 7][0]) + ':00</b>';
+    if (el) el.innerHTML = text;
+    document.querySelectorAll('[data-day]').forEach(function (dd) {
+      var d = dd.getAttribute('data-day'); if (d === String(day) || (d === '1-5' && day >= 1 && day <= 5)) dd.classList.add('is-today');
+    });
+  })();
+
+  // Ступеньки справа: каждая загорается, когда её акт дошёл до середины экрана.
+  (function () {
+    var acts = [].slice.call(document.querySelectorAll('main > section')), steps = document.querySelectorAll('.steps i');
+    function tick() {
+      var mid = window.innerHeight / 2;
+      acts.forEach(function (a, i) { if (steps[i]) steps[i].classList.toggle('is-on', a.getBoundingClientRect().top < mid); });
+    }
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  })();
+</script>
+</body>
+</html>
