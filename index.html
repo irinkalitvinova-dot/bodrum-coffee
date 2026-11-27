@@ -244,6 +244,12 @@
   .close__meta dd.is-today { color: var(--v-accent); }
   .foot { width: min(100%, 76rem); margin: var(--v-9) auto 0; display: flex; justify-content: space-between; gap: var(--v-4); flex-wrap: wrap; padding-top: var(--v-5); border-top: 1px solid var(--v-hair); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
   .foot svg { width: 5.5rem; height: auto; color: var(--v-ink-soft); }
+  .foot { align-items: center; }
+  .foot .maker { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--v-ink-soft); text-decoration: none; transition: transform .2s; }
+  .foot .maker img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.6); }
+  .foot .maker b { color: var(--v-accent); font-weight: 600; }
+  .foot .maker:hover { transform: translateY(-2px); }
+  .foot .maker:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   @media (max-width: 900px) { .close__inner { grid-template-columns: 1fr; gap: var(--v-7); } }
 
   /* ---- ступеньки-навигатор: семь актов = семь ступенек вниз --------------------------- */
@@ -569,6 +575,9 @@ P.s девушка-продавец очень приятная.»</blockquote>
         <footer class="foot">
           <svg viewBox="0 0 360 96" aria-label="бодрум"><use href="#mark"/></svg>
           <span>Кофе и десерты, Волховский переулок, 6, Санкт-Петербург</span>
+          <a class="maker" href="https://www.facebook.com/profile.php?id=61596700586467" target="_blank" rel="noopener" title="Мастер в Facebook">
+            <img src="assets/master-m.webp" alt="" width="40" height="40" loading="lazy"><span>Сделано в <b>«Мастер»</b></span>
+          </a>
         </footer>
       </div>
     </section>
