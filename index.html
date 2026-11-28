@@ -84,9 +84,17 @@
   .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgb(224 173 63 / .6); transition: color .16s var(--v-ease-out); }
   @media (hover: hover) and (pointer: fine) { .link:hover { color: var(--v-accent); } }
   /* фирменный ход: золотая лестница вниз – как в логотипе, рисуется, пока «спускаетесь» */
-  .stairs { display: block; width: clamp(7rem, 11vw, 10rem); height: auto; margin-bottom: var(--v-5); color: var(--v-accent); overflow: visible; }
-  .stairs path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: miter;
+  .stairs { display: block; width: clamp(9rem, 14vw, 12.5rem); height: auto; margin-bottom: var(--v-5); color: var(--v-accent); overflow: visible; }
+  .stairs__line { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: miter;
     stroke-dasharray: 1; stroke-dashoffset: calc(1 - min(1, var(--v-p, 0) * 2.2 + .12)); }
+  /* зёрнышко катится по ступенькам и падает в чашку – позиция считается скриптом от прокрутки */
+  .stairs__bean ellipse { fill: var(--v-accent); }
+  .stairs__bean path { fill: none; stroke: var(--v-canvas); stroke-width: 2.2; stroke-linecap: round; }
+  .stairs__cup { opacity: 0; }
+  .stairs__cup .body { fill: var(--v-canvas); stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
+  .stairs__cup .line { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .stairs__splash circle { fill: var(--v-accent); }
+  .stairs__steam path { fill: none; stroke: var(--v-ink-soft); stroke-width: 1.6; stroke-linecap: round; }
   @media (max-width: 860px) {
     .hero__back img { height: 60%; object-position: 24% 50%; transform-origin: 24% 70%; }
     .hero__shade { background: linear-gradient(to top, #2a1409 0%, #2a1409 42%, rgb(42 20 9 / .2) 62%, rgb(42 20 9 / .45) 100%); }
@@ -95,7 +103,7 @@
     .hero__sub { font-size: clamp(1.25rem, 1rem + 1.6vw, 1.6rem); margin-top: var(--v-3); }
     .hero__copy .v-lede { font-size: var(--v-t-base); margin-top: var(--v-4); }
     .hero__cta { margin-top: var(--v-5); gap: var(--v-2) var(--v-5); }
-    .stairs { width: 5.5rem; margin-bottom: var(--v-4); }
+    .stairs { width: 7.2rem; margin-bottom: var(--v-4); }
   }
 
   /* ---- 2 · зачем спускаются: слева диван, справа текст сверху и игры снизу ---- */
@@ -243,7 +251,7 @@
   .close__meta dd { color: var(--v-ink); }
   .close__meta dd.is-today { color: var(--v-accent); }
   .foot { width: min(100%, 76rem); margin: var(--v-9) auto 0; display: flex; justify-content: space-between; gap: var(--v-4); flex-wrap: wrap; padding-top: var(--v-5); border-top: 1px solid var(--v-hair); font-size: var(--v-t-xs); color: var(--v-ink-soft); }
-  .foot svg { width: 5.5rem; height: auto; color: var(--v-ink-soft); }
+  .foot svg { width: 5.5rem; height: auto; color: var(--v-accent); }
   .foot { align-items: center; }
   .foot .maker { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--v-ink-soft); text-decoration: none; transition: transform .2s; }
   .foot .maker img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.6); }
@@ -252,12 +260,39 @@
   .foot .maker:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   @media (max-width: 900px) { .close__inner { grid-template-columns: 1fr; gap: var(--v-7); } }
 
+  /* холодные фото (улица, белые стены, белая тарелка) – лёгкий тёплый тон под шоколад и золото */
+  .v-page .warm { filter: sepia(.14) saturate(.94) brightness(.97); }
+
   /* ---- ступеньки-навигатор: семь актов = семь ступенек вниз --------------------------- */
-  .steps { position: fixed; right: clamp(.8rem, 1.6vw, 1.6rem); top: 50%; z-index: 20; transform: translateY(-50%); display: grid; gap: 0; pointer-events: none; }
-  .steps i { display: block; height: .5rem; width: calc(.6rem + var(--n) * .42rem); justify-self: end; border-top: 2px solid var(--v-hair-strong); border-right: 2px solid var(--v-hair-strong);
-    transition: border-color .3s var(--v-ease-out); }
-  .steps i.is-on { border-color: var(--v-accent); }
-  @media (max-width: 1100px) { .steps { display: none; } }
+  .steps { position: fixed; right: clamp(.8rem, 1.6vw, 1.6rem); top: 50%; z-index: 20; transform: translateY(-50%); display: grid; gap: 0; }
+  /* настоящая лесенка: каждая ступенька сдвинута вправо на ширину проступи */
+  .steps { --tw: .8rem; }
+  .steps a { position: relative; display: block; height: .85rem; width: var(--tw); margin-left: calc(var(--n) * var(--tw)); justify-self: start;
+    border-top: 2px solid var(--v-hair-strong); border-right: 2px solid var(--v-hair-strong); transition: border-color .3s var(--v-ease-out); }
+  .steps a::before { content: ""; position: absolute; inset: -.35rem -.4rem 0 -.4rem; } /* шире зона нажатия */
+  .steps a.is-on { border-color: var(--v-accent); }
+  /* лесенка появляется с раздела «Кусочек солнца» и остаётся до конца страницы */
+  .steps { transition: opacity .4s var(--v-ease-out), visibility .4s; }
+  .steps.is-hidden { opacity: 0 !important; visibility: hidden; }
+  /* подпись раздела слева от ступеньки – при наведении */
+  .steps a span { position: absolute; right: calc(100% + .9rem); top: -.75rem; white-space: nowrap; font-size: var(--v-t-xs); color: var(--v-ink);
+    background: rgb(42 20 9 / .92); padding: .25rem .6rem; border-radius: 6px; box-shadow: 0 0 0 1px var(--v-hair);
+    opacity: 0; transform: translateX(.4rem); transition: opacity .2s var(--v-ease-out), transform .2s var(--v-ease-out); pointer-events: none; }
+  .steps a:hover span, .steps a:focus-visible span { opacity: 1; transform: none; }
+  .steps a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 4px; }
+  /* зёрнышко на ступеньке текущего раздела: по x едет ровно, по y – с подскоком */
+  .steps__bean { position: absolute; left: 0; top: 0; pointer-events: none; transition: transform .5s cubic-bezier(.45, 0, .55, 1); }
+  .steps__bean i { display: block; width: .8rem; height: .6rem; border-radius: 50%; background: var(--v-accent); position: relative;
+    transition: transform .5s cubic-bezier(.3, -1.2, .6, 1); box-shadow: 0 2px 6px rgb(10 4 1 / .5); }
+  .steps__bean i::after { content: ""; position: absolute; left: 18%; right: 18%; top: 45%; height: 1.5px; border-radius: 1px; background: var(--v-canvas); transform: rotate(-12deg); }
+  @media (max-width: 1100px) {
+    .steps { right: .35rem; pointer-events: none; }
+    .steps { --tw: .32rem; opacity: .7; }
+    .steps a { height: .55rem; border-width: 1.5px; }
+    .steps a span { display: none; }
+    .steps__bean i { width: .5rem; height: .38rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .steps__bean, .steps__bean i { transition: none; } }
 
   /* телефон: текст не мельче 15 px */
   @media (max-width: 860px) {
@@ -275,7 +310,7 @@
 <div class="v-page">
   <span data-v-progress></span>
   <div class="v-grain" aria-hidden="true"></div>
-  <div class="steps" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div>
+  <nav class="steps" aria-label="Разделы страницы"><a href="#top" style="--n:0"><span>Начало</span></a><a href="#zachem" style="--n:1"><span>О кофейне</span></a><a href="#sezon" style="--n:2"><span>Сезонное меню</span></a><a href="#menu" style="--n:3"><span>Меню и цены</span></a><a href="#pirog" style="--n:4"><span>Лимонный пирог</span></a><a href="#deserty" style="--n:5"><span>Десерты</span></a><a href="#otzyvy" style="--n:6"><span>Отзывы</span></a><a href="#kak-doiti" style="--n:7"><span>Как дойти</span></a><b class="steps__bean" aria-hidden="true"><i></i></b></nav>
 
   <header class="bar">
     <a class="bar__mark" href="#top" aria-label="Bodrum – наверх"><svg class="mark" viewBox="0 0 360 96" aria-hidden="true"><use href="#mark"/></svg></a>
@@ -295,7 +330,17 @@
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="v-copy v-copy--lead hero__copy" data-v-cue="0 0.85 0 0.12">
-          <svg class="stairs" viewBox="0 0 300 120" aria-hidden="true"><path pathLength="1" d="M2 4H62V32H122V60H182V88H242V116H298"/></svg>
+          <svg class="stairs" viewBox="0 0 380 136" aria-hidden="true">
+            <path class="stairs__line" pathLength="1" d="M2 18H62V46H122V74H182V102H242V130H298"/>
+            <g class="stairs__bean" transform="translate(17 6.5)"><ellipse rx="13" ry="9.5"/><path d="M-9.5 0.8 C-3 -4.8 3 4.8 9.5 -0.8"/></g>
+            <g class="stairs__cup">
+              <path class="line" d="M364 108 c10 0 10 13 0 13"/>
+              <path class="body" d="M316 104 H364 V116 Q364 132 348 132 H332 Q316 132 316 116 Z"/>
+              <path class="line" d="M306 134 H374"/>
+            </g>
+            <g class="stairs__splash" opacity="0"><circle cx="330" cy="100" r="2.2"/><circle cx="341" cy="96" r="1.8"/><circle cx="351" cy="100" r="2"/></g>
+            <g class="stairs__steam" opacity="0"><path d="M334 96 c-4 -5 4 -9 0 -15"/><path d="M346 96 c-4 -5 4 -9 0 -15"/></g>
+          </svg>
           <h1 class="v-display hero__title"><span class="hero__big" data-v-kinetic="lines">Кофейня</span> <span class="hero__sub">с авторскими напитками на Васильевском</span></h1>
           <p class="v-lede">Сезонные рафы и чаи по рецептам наших бариста, лимонный пирог и тёплая атмосфера, когда снаружи сыро.</p>
         </div>
@@ -307,7 +352,7 @@
       <div class="v-wrap why">
         <div class="why__media">
           <figure class="why__fig" data-v-reveal="up" data-v-reveal-at="0.05 0.4">
-            <img src="assets/sofa.webp" alt="Диван с рыжими подушками и круглые столики под лампами" width="1200" height="1600" loading="lazy" decoding="async">
+            <img class="warm" src="assets/sofa.webp" alt="Диван с рыжими подушками и круглые столики под лампами" width="1200" height="1600" loading="lazy" decoding="async">
           </figure>
         </div>
         <div class="why__side">
@@ -445,7 +490,7 @@
       <div class="v-wrap pie">
         <h2 class="why__title pie__title" data-v-in data-v-in-self>Кусочек солнца</h2>
         <figure class="pie__photo" data-v-reveal="left" data-v-reveal-at="0.1 0.45">
-          <img src="assets/tart.webp" alt="Кусок лимонного тарта с рассыпчатой крошкой и сахарной пудрой на тарелке, вокруг нарисовано солнце" width="743" height="620" loading="lazy" decoding="async">
+          <img class="warm" src="assets/tart.webp" alt="Кусок лимонного тарта с рассыпчатой крошкой и сахарной пудрой на тарелке, вокруг нарисовано солнце" width="743" height="620" loading="lazy" decoding="async">
         </figure>
         <div class="pie__side">
           <div class="pie__copy" data-v-in data-v-stagger="70">
@@ -454,7 +499,7 @@
             <p class="pie__more">А ещё пекут по сезону: осенью – шарлотку, к Хэллоуину – «пальцы ведьмы».</p>
           </div>
           <figure class="pie__aside" data-v-in data-v-in-self>
-            <div class="pie__sign"><img src="assets/sign.webp" alt="Меловая доска у входа: «Заходи в bodrum! Попробуй кусочек солнца в нашем лимонном пироге»" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="pie__sign"><img class="warm" src="assets/sign.webp" alt="Меловая доска у входа: «Заходи в bodrum! Попробуй кусочек солнца в нашем лимонном пироге»" width="1200" height="900" loading="lazy" decoding="async"></div>
             <figcaption>Доска у входа в кофейню</figcaption>
           </figure>
         </div>
@@ -477,7 +522,7 @@
           <a class="link" href="https://t.me/bodrumchane" target="_blank" rel="noopener">Десерт дня выбирайте в нашем Telegram</a>
         </div>
         <figure class="sweets__video" data-v-in data-v-in-self>
-          <video src="assets/week.mp4" poster="assets/week-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Десерты на каждый день недели: сырники, чизкейк, пирожное, чизкейк с ягодным желе, шоколадный десерт"></video>
+          <video class="warm" src="assets/week.mp4" poster="assets/week-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="Десерты на каждый день недели: сырники, чизкейк, пирожное, чизкейк с ягодным желе, шоколадный десерт"></video>
         </figure>
       </div>
     </section>
@@ -555,7 +600,7 @@ P.s девушка-продавец очень приятная.»</blockquote>
       <div class="close">
         <div class="close__inner">
           <figure data-v-in data-v-in-self>
-            <div class="close__photo"><img src="assets/entrance.webp" alt="Вход в кофейню с Волховского переулка: ступеньки вниз, велосипед и надпись «кофейня» на стене" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="close__photo"><img class="warm" src="assets/entrance.webp" alt="Вход в кофейню с Волховского переулка: ступеньки вниз, велосипед и надпись «кофейня» на стене" width="1200" height="900" loading="lazy" decoding="async"></div>
             <figcaption>Вход с переулка: велосипед у стены и ступеньки вниз</figcaption>
           </figure>
           <div data-v-in data-v-stagger="80">
@@ -628,14 +673,54 @@ P.s девушка-продавец очень приятная.»</blockquote>
     });
   })();
 
-  // Ступеньки справа: каждая загорается, когда её акт дошёл до середины экрана.
+  // Ступеньки справа: каждая загорается, когда её акт дошёл до середины экрана; зёрнышко перепрыгивает на текущую.
   (function () {
-    var acts = [].slice.call(document.querySelectorAll('main > section')), steps = document.querySelectorAll('.steps i');
-    function tick() {
-      var mid = window.innerHeight / 2;
-      acts.forEach(function (a, i) { if (steps[i]) steps[i].classList.toggle('is-on', a.getBoundingClientRect().top < mid); });
+    var acts = [].slice.call(document.querySelectorAll('main > section')), steps = document.querySelectorAll('.steps a');
+    var pie = acts.indexOf(document.getElementById('pirog')); // лесенка видна с «Кусочка солнца» и ниже
+    var nav = document.querySelector('.steps'), bean = document.querySelector('.steps__bean'), beanY = bean && bean.firstElementChild, cur = -1;
+    function place() {
+      var st = steps[cur]; if (!st || !bean) return;
+      bean.style.transform = 'translateX(' + (st.offsetLeft + (st.offsetWidth - beanY.offsetWidth) / 2 - 1) + 'px)';
+      beanY.style.transform = 'translateY(' + (st.offsetTop - beanY.offsetHeight - 1) + 'px)';
     }
-    window.addEventListener('scroll', tick, { passive: true }); tick();
+    function tick() {
+      var mid = window.innerHeight / 2, last = 0;
+      acts.forEach(function (a, i) { var on = a.getBoundingClientRect().top < mid; if (steps[i]) steps[i].classList.toggle('is-on', on); if (on) last = i; });
+      if (last !== cur) { cur = last; place(); }
+      nav.classList.toggle('is-hidden', last < pie);
+    }
+    window.addEventListener('scroll', tick, { passive: true }); window.addEventListener('resize', place); tick();
+  })();
+
+  // Первый экран: золотое зёрнышко катится по ступенькам вслед за прокруткой и падает в чашку.
+  (function () {
+    var sec = document.getElementById('top'), bean = document.querySelector('.stairs__bean');
+    if (!sec || !bean) return;
+    var cup = document.querySelector('.stairs__cup'), splash = document.querySelector('.stairs__splash'), steam = document.querySelector('.stairs__steam');
+    var R = 13, H = 11.5, lift = 0;
+    function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function draw() {
+      lift = 0;
+      var span = sec.offsetHeight - window.innerHeight, p = span > 0 ? cl((window.scrollY - sec.offsetTop) / span) : 0;
+      var c = cl((p - 0.02) / 0.5), s = c * 6, k = Math.min(5, Math.floor(s)), f = s - k, x, y;
+      if (k < 5) {
+        var ty = 18 + 28 * k, xs = 2 + 60 * k + R + 2, xe = 62 + 60 * k - R + 2;
+        if (f < 0.6) { x = lerp(xs, xe, f / 0.6); y = ty - H; }
+        else { var g = (f - 0.6) / 0.4; x = lerp(xe, xs + 60, g); y = lerp(ty - H, ty + 28 - H, g) - 26 * g * (1 - g); }
+      } else {
+        x = lerp(298 - R + 2, 340, f); y = lerp(130 - H, 118, f) - 70 * f * (1 - f);
+      }
+      bean.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (x * 7).toFixed(0) + ')');
+      cup.style.opacity = cl((p - 0.18) / 0.15);
+      var sp = cl((p - 0.515) / 0.09);
+      splash.setAttribute('opacity', (Math.sin(Math.PI * sp)).toFixed(2));
+      splash.setAttribute('transform', 'translate(0 ' + (-7 * sp).toFixed(1) + ')');
+      steam.setAttribute('opacity', (cl((p - 0.58) / 0.15) * 0.75).toFixed(2));
+    }
+    var queued = false;
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; draw(); }); } }, { passive: true });
+    window.addEventListener('resize', draw); draw();
   })();
 </script>
 </body>
